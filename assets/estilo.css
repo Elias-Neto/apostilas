@@ -64,7 +64,7 @@ tr:last-child td{border-bottom:0}
 .layout{display:block;padding:0 14px}
 nav{display:none;position:fixed;top:var(--topo,57px);left:0;bottom:0;height:auto;width:min(290px,85vw);z-index:15;background:var(--card);border-right:1px solid var(--line);padding:12px}
 nav.aberto{display:block}
-.topo{flex-wrap:wrap;gap:8px;padding:8px 12px}.longo{display:none}.trilha i,.atual{display:none}.trilha{flex:1}.btn{padding:5px 11px}.cores{order:1;width:100%;justify-content:center;gap:12px}
+.topo{flex-wrap:wrap;gap:8px;padding:8px 12px}.longo{display:none}.trilha{flex:1}.btn{padding:5px 11px}
 html{scroll-padding-top:120px}
 .hero{padding:26px 20px}.ex{padding:18px 16px}
 }
@@ -82,3 +82,20 @@ html{scroll-padding-top:120px}
 .indice tbody tr{cursor:pointer}
 .indice tbody tr:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
 @media(max-width:520px){.indice th,.indice td{padding:12px 9px}.indice td a{font-size:16px}.indice th:last-child,.indice td:last-child{display:none}}
+.sair-foco,.ver-topicos{display:none;position:fixed;top:12px;z-index:30;opacity:.55}
+.sair-foco{right:12px}.ver-topicos{left:12px}
+.sair-foco:hover,.sair-foco:focus-visible,.ver-topicos:hover,.ver-topicos:focus-visible{opacity:1}
+body.foco .topo,body.foco nav{display:none}
+body.foco .sair-foco,body.foco .ver-topicos{display:block}
+body.foco nav.aberto{display:block;position:fixed;top:56px;left:12px;bottom:12px;height:auto;width:min(280px,calc(100vw - 24px));z-index:25;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+body.foco .layout{display:block;max-width:800px}
+body.foco main{margin-inline:auto}
+@media print{.sair-foco,.ver-topicos,body.foco .sair-foco,body.foco .ver-topicos,body.foco nav.aberto{display:none}}
+.opcoes{position:relative}
+.painel-opcoes{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:230px;display:flex;flex-direction:column;gap:8px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.painel-opcoes[hidden]{display:none}
+.painel-opcoes .cores{justify-content:space-between;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.painel-opcoes .btn{display:block;width:100%;text-align:left}
+.painel-opcoes .longo{display:inline}
+#opcoes{width:36px;height:36px;padding:0;font-size:20px;line-height:1}
+.sair-foco{width:36px;height:36px;padding:0}

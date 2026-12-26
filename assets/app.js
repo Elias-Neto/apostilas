@@ -6,10 +6,17 @@ topo.className = 'topo';
 topo.innerHTML = `
 ${pasta ? '<button class="btn" id="abrir" aria-expanded="false" aria-label="Menu">☰<span class="longo"> Menu</span></button>' : ''}
 <div class="trilha"><a href="${base}index.html">Apostilas</a>${pasta ? '<i>/</i><span class="atual"></span>' : ''}</div>
+<div class="opcoes">
+<button class="btn" id="opcoes" aria-expanded="false" aria-label="Opções" title="Opções">⋮</button>
+<div class="painel-opcoes" hidden>
 <span class="cores" role="group" aria-label="Cor da página"><button class="cor" style="--c:#9cccf2" data-cor="#9cccf2" title="Céu" aria-label="Cor Céu"></button><button class="cor" style="--c:#b9a7f5" data-cor="#b9a7f5" title="Lavanda" aria-label="Cor Lavanda"></button><button class="cor" style="--c:#9fdcc0" data-cor="#9fdcc0" title="Menta" aria-label="Cor Menta"></button><button class="cor" style="--c:#f7c2a0" data-cor="#f7c2a0" title="Pêssego" aria-label="Cor Pêssego"></button><button class="cor" style="--c:#f3b0c8" data-cor="#f3b0c8" title="Rosa" aria-label="Cor Rosa"></button><input type="color" id="livre" title="Escolha sua cor" aria-label="Escolha sua cor"></span>
 <button class="btn" id="tema"></button>
-<a class="btn" href="https://www.youtube.com/playlist?list=PLEVB8x5bSUw8" target="_blank" rel="noopener" aria-label="Playlist das aulas no YouTube">▶<span class="longo"> Playlist</span></a>
-<a class="btn" href="https://elias-neto.github.io/visualg/" target="_blank" rel="noopener"><span class="longo">Abrir </span>VisualG ↗</a>`;
+<button class="btn" id="focar" title="Esconder o topo e o menu (Esc volta)" aria-label="Modo foco">⛶<span class="longo"> Focar</span></button>
+<a class="btn" href="https://www.youtube.com/playlist?list=PLEVB8x5bSUw8" target="_blank" rel="noopener" aria-label="Playlist das aulas no YouTube">Aulas ↗</a>
+<a class="btn" href="https://elias-neto.github.io/visualg/" target="_blank" rel="noopener">VisualG ↗</a>
+</div>
+</div>
+`;
 document.body.prepend(topo);
 
 const titulo = topo.querySelector('.atual');
@@ -80,3 +87,42 @@ $$('details.gab pre').forEach(pre=>{
 let fechadas=[];
 addEventListener('beforeprint',()=>{fechadas=[...$$('details:not(.gab):not([open])')];fechadas.forEach(d=>d.open=true)});
 addEventListener('afterprint',()=>fechadas.forEach(d=>d.open=false));
+
+// modo foco: esconde o topo e o menu lateral, deixando só o conteúdo
+const sair = document.createElement('button');
+sair.className = 'btn sair-foco';
+sair.textContent = '✕';
+sair.title = 'Sair do foco (Esc)';
+sair.setAttribute('aria-label', 'Sair do foco');
+document.body.append(sair);
+
+const painel = document.querySelector('nav');
+const fecharTopicos = () => painel?.classList.remove('aberto');
+if (painel) {
+  const topicos = document.createElement('button');
+  topicos.className = 'btn ver-topicos';
+  topicos.textContent = '☰ Tópicos';
+  document.body.append(topicos);
+  topicos.onclick = () => { painel.style.top = ''; painel.classList.toggle('aberto'); };
+  // clicar fora da lista fecha
+  addEventListener('click', e => {
+    if (document.body.classList.contains('foco') && !painel.contains(e.target) && e.target !== topicos) fecharTopicos();
+  });
+}
+
+const foco = ligado => { fecharTopicos(); document.body.classList.toggle('foco', ligado); };
+document.querySelector('#focar').onclick = () => { foco(true); sair.focus({ preventScroll: true }); };
+sair.onclick = () => foco(false);
+// Esc fecha primeiro os tópicos; com eles fechados, sai do foco
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !document.body.classList.contains('foco')) return;
+  if (painel?.classList.contains('aberto')) fecharTopicos(); else foco(false);
+}, true);
+
+// menu de opções: cor, tema, foco, playlist e VisualG
+const abrirOpcoes = document.querySelector('#opcoes'), painelOpcoes = document.querySelector('.painel-opcoes');
+const opcoes = aberto => { painelOpcoes.hidden = !aberto; abrirOpcoes.setAttribute('aria-expanded', aberto); };
+abrirOpcoes.onclick = () => opcoes(painelOpcoes.hidden);
+// clicar fora fecha; escolher foco ou playlist também
+addEventListener('click', e => { if (!e.target.closest('.opcoes') || e.target.closest('#focar, .painel-opcoes a')) opcoes(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') opcoes(false); });
