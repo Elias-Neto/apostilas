@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condicionais · Apostilas</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23b9a7f5'/><text x='16' y='21' font-family='monospace' font-size='13' font-weight='bold' text-anchor='middle' fill='%2324223a'>&lt;/&gt;</text></svg>">
+<meta name="description" content="Exercícios de condicionais em VisuAlg, com dicas e gabaritos.">
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body data-apostila="condicionais">
+<div class="layout">
+<nav aria-label="Exercícios"></nav>
+<main>
+<section class="hero" id="inicio"><span class="olho">Oficina prática</span><h1>Condicionais</h1></section>
+<h2 id="cola">Cola rápida</h2>
+<div class="card tabela"><table><tr><th>Quero...</th><th>Uso</th></tr>
+<tr><td>fazer algo só se for verdade</td><td><code>Se ... entao ... FimSe</code></td></tr>
+<tr><td>escolher entre dois caminhos</td><td><code>Se ... senao ... FimSe</code></td></tr>
+<tr><td>três caminhos ou mais</td><td><code>Se</code> dentro de <code>Se</code></td></tr>
+<tr><td>comparar um valor com várias opções</td><td><code>escolha ... caso ... contrario: ... fimescolha</code></td></tr>
+<tr><td>exigir todas as condições</td><td><code>e</code></td></tr>
+<tr><td>aceitar qualquer uma delas</td><td><code>ou</code></td></tr></table></div>
+<h2 id="aquecimento">★ Aquecimento</h2><p class="m">Uma decisão por vez. Todo mundo faz.</p>
+<article class="ex" id="ex-5-1"><h3><span class="num">5.1</span>Par ou ímpar</h3><p class="m">Parece com: Sorteio de números</p><p>Leia um número e diga se ele é par ou ímpar.</p>
+<p class="m">Tela esperada</p><pre>+------------------------------+
+|         PAR OU IMPAR         |
++------------------------------+
+ Digite um numero: 7
+ 7 e IMPAR</pre>
+<details><summary>Dica 1: a ideia</summary><p>Um número é par quando o resto da divisão dele por 2 é zero. Quem calcula o resto é o <code>mod</code>: <code>7 mod 2</code> dá 1.</p></details>
+<details><summary>Dica 2: a estrutura</summary><p>Uma pergunta, duas respostas: Se ... senao.</p></details>
+<details><summary>Dica 3: um trecho</summary><pre>Se numero mod 2 = 0 entao</pre></details>
+<details class="gab"><summary>Gabarito</summary><pre>algoritmo &quot;Par ou impar&quot;
+var
+   numero : inteiro
+inicio
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreval(&quot;|         PAR OU IMPAR         |&quot;)
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreva(&quot; Digite um numero: &quot;)
+   Leia(numero)
+   Se numero mod 2 = 0 entao
+      Escreval(&quot; &quot;, numero, &quot; e PAR&quot;)
+   senao
+      Escreval(&quot; &quot;, numero, &quot; e IMPAR&quot;)
+   FimSe
+fimalgoritmo</pre></details>
+<p class="extra"><b>Se terminar:</b> Antes de rodar: o que aparece se você digitar 0?</p></article>
+<article class="ex" id="ex-5-2"><h3><span class="num">5.2</span>Quem é maior?</h3><p class="m">Parece com: Placar de futebol</p><p>Leia os gols do time da casa e do visitante e diga quem venceu.</p>
+<p class="m">Tela esperada</p><pre>+------------------------------+
+|         PLACAR FINAL         |
++------------------------------+
+ Gols do time da casa: 3
+ Gols do visitante: 1
+ Vitoria do time da casa!</pre>
+<details><summary>Dica 1: a ideia</summary><p>São três resultados possíveis, não dois.</p></details>
+<details><summary>Dica 2: a estrutura</summary><p>Um Se dentro do senao de outro Se.</p></details>
+<details><summary>Dica 3: um trecho</summary><pre>Se casa &gt; visitante entao
+   ...
+senao
+   Se visitante &gt; casa entao</pre></details>
+<details class="gab"><summary>Gabarito</summary><pre>algoritmo &quot;Quem e maior&quot;
+var
+   casa, visitante : inteiro
+inicio
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreval(&quot;|         PLACAR FINAL         |&quot;)
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreva(&quot; Gols do time da casa: &quot;)
+   Leia(casa)
+   Escreva(&quot; Gols do visitante: &quot;)
+   Leia(visitante)
+   Se casa &gt; visitante entao
+      Escreval(&quot; Vitoria do time da casa!&quot;)
+   senao
+      Se visitante &gt; casa entao
+         Escreval(&quot; Vitoria do visitante!&quot;)
+      senao
+         Escreval(&quot; Empate!&quot;)
+      FimSe
+   FimSe
+fimalgoritmo</pre></details>
+<p class="extra"><b>Se terminar:</b> Mostre também a diferença de gols.</p></article>
+<article class="ex" id="ex-5-3"><h3><span class="num">5.3</span>Senha do cofre</h3><p class="m">Parece com: Cofre, tela do celular</p><p>Leia uma senha e diga se o cofre abre ou não.</p>
+<p class="m">Tela esperada</p><pre>+------------------------------+
+|            COFRE             |
++------------------------------+
+ Senha: abracadabra
+ Cofre ABERTO!</pre>
+<details><summary>Dica 1: a ideia</summary><p>Texto também se compara com o sinal de igual.</p></details>
+<details><summary>Dica 2: a estrutura</summary><p>Se ... senao, com o texto entre aspas.</p></details>
+<details><summary>Dica 3: um trecho</summary><pre>Se senha = &quot;abracadabra&quot; entao</pre></details>
+<details class="gab"><summary>Gabarito</summary><pre>algoritmo &quot;Senha do cofre&quot;
+var
+   senha : caractere
+inicio
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreval(&quot;|            COFRE             |&quot;)
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreva(&quot; Senha: &quot;)
+   Leia(senha)
+   Se senha = &quot;abracadabra&quot; entao
+      Escreval(&quot; Cofre ABERTO!&quot;)
+   senao
+      Escreval(&quot; Senha errada. Cofre trancado.&quot;)
+   FimSe
+fimalgoritmo</pre></details>
+<p class="extra"><b>Se terminar:</b> Digite a senha com letra maiúscula. Abriu? Por quê?</p></article>
+<h2 id="cotidiano">★★ Cotidiano</h2><p class="m">Várias regras juntas, como num app de verdade.</p>
+<article class="ex" id="ex-5-4"><h3><span class="num">5.4</span>Ingresso do cinema</h3><p class="m">Parece com: Ingresso.com</p><p>Até 5 anos é grátis. Com 60 anos ou mais, ou sendo estudante, paga meia (R$ 15). O resto paga inteira (R$ 30). Idade fora de 0 a 120 é inválida.</p>
+<p class="m">Tela esperada</p><pre>+------------------------------+
+|        CINEMA ESTRELA        |
++------------------------------+
+ Idade: 16
+ E estudante? (s/n): s
+
+ Ingresso: Meia-entrada
+ Valor:    R$ 15</pre>
+<details><summary>Dica 1: a ideia</summary><p>Comece pelo caso inválido. Depois vá do mais específico para o mais geral.</p></details>
+<details><summary>Dica 2: a estrutura</summary><p>Condições uma dentro da outra, usando ou.</p></details>
+<details><summary>Dica 3: um trecho</summary><pre>Se (idade &gt;= 60) ou (estudante = &quot;s&quot;) entao</pre></details>
+<details class="gab"><summary>Gabarito</summary><pre>algoritmo &quot;Ingresso do cinema&quot;
+var
+   idade, preco : inteiro
+   estudante : caractere
+   tipo : caractere
+inicio
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreval(&quot;|        CINEMA ESTRELA        |&quot;)
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreva(&quot; Idade: &quot;)
+   Leia(idade)
+   Escreva(&quot; E estudante? (s/n): &quot;)
+   Leia(estudante)
+
+   Se (idade &lt; 0) ou (idade &gt; 120) entao
+      tipo &lt;- &quot;invalido&quot;
+      preco &lt;- 0
+   senao
+      Se idade &lt;= 5 entao
+         tipo &lt;- &quot;Gratis&quot;
+         preco &lt;- 0
+      senao
+         Se (idade &gt;= 60) ou (estudante = &quot;s&quot;) entao
+            tipo &lt;- &quot;Meia-entrada&quot;
+            preco &lt;- 15
+         senao
+            tipo &lt;- &quot;Inteira&quot;
+            preco &lt;- 30
+         FimSe
+      FimSe
+   FimSe
+
+   Escreval(&quot;&quot;)
+   Se tipo = &quot;invalido&quot; entao
+      Escreval(&quot; Idade invalida!&quot;)
+   senao
+      Escreval(&quot; Ingresso: &quot;, tipo)
+      Escreval(&quot; Valor:    R$ &quot;, preco)
+   FimSe
+fimalgoritmo</pre></details>
+<p class="extra"><b>Se terminar:</b> Teste as idades 5, 6, 59, 60 e 121.</p></article>
+<article class="ex" id="ex-5-5"><h3><span class="num">5.5</span>Login</h3><p class="m">Parece com: Qualquer app</p><p>Só entra quem acertar usuário e senha (usuário ana, senha 1234). Mostre uma mensagem diferente para senha errada e para usuário desconhecido.</p>
+<p class="m">Tela esperada</p><pre>+------------------------------+
+|            ENTRAR            |
++------------------------------+
+ Usuario: ana
+ Senha: 0
+ Senha incorreta.</pre>
+<details><summary>Dica 1: a ideia</summary><p>Para entrar, as duas coisas precisam ser verdadeiras.</p></details>
+<details><summary>Dica 2: a estrutura</summary><p>Primeiro o Se com e. No senao, descubra o que deu errado.</p></details>
+<details><summary>Dica 3: um trecho</summary><pre>Se (usuario = &quot;ana&quot;) e (senha = &quot;1234&quot;) entao</pre></details>
+<details class="gab"><summary>Gabarito</summary><pre>algoritmo &quot;Login&quot;
+var
+   usuario, senha : caractere
+inicio
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreval(&quot;|            ENTRAR            |&quot;)
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreva(&quot; Usuario: &quot;)
+   Leia(usuario)
+   Escreva(&quot; Senha: &quot;)
+   Leia(senha)
+   Se (usuario = &quot;ana&quot;) e (senha = &quot;1234&quot;) entao
+      Escreval(&quot; Bem-vinda, Ana!&quot;)
+   senao
+      Se usuario = &quot;ana&quot; entao
+         Escreval(&quot; Senha incorreta.&quot;)
+      senao
+         Escreval(&quot; Usuario nao encontrado.&quot;)
+      FimSe
+   FimSe
+fimalgoritmo</pre></details>
+<p class="extra"><b>Se terminar:</b> Troque o e por ou. Quem consegue entrar agora?</p></article>
+<article class="ex" id="ex-5-6"><h3><span class="num">5.6</span>Nível do jogador</h3><p class="m">Parece com: Rank de jogo online</p><p>Abaixo de 1000 pontos é Bronze, a partir de 1000 é Prata, de 2000 é Ouro e de 3000 é Diamante.</p>
+<p class="m">Tela esperada</p><pre>+------------------------------+
+|           RANKING            |
++------------------------------+
+ Seus pontos: 2500
+ Nivel: Ouro</pre>
+<details><summary>Dica 1: a ideia</summary><p>Teste as faixas em ordem, da maior para a menor.</p></details>
+<details><summary>Dica 2: a estrutura</summary><p>Um Se aninhado. Guarde o resultado em uma variável.</p></details>
+<details><summary>Dica 3: um trecho</summary><pre>Se pontos &gt;= 3000 entao
+   nivel &lt;- &quot;Diamante&quot;
+senao
+   Se pontos &gt;= 2000 entao</pre></details>
+<details class="gab"><summary>Gabarito</summary><pre>algoritmo &quot;Nivel do jogador&quot;
+var
+   pontos : inteiro
+   nivel : caractere
+inicio
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreval(&quot;|           RANKING            |&quot;)
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreva(&quot; Seus pontos: &quot;)
+   Leia(pontos)
+   Se pontos &gt;= 3000 entao
+      nivel &lt;- &quot;Diamante&quot;
+   senao
+      Se pontos &gt;= 2000 entao
+         nivel &lt;- &quot;Ouro&quot;
+      senao
+         Se pontos &gt;= 1000 entao
+            nivel &lt;- &quot;Prata&quot;
+         senao
+            nivel &lt;- &quot;Bronze&quot;
+         FimSe
+      FimSe
+   FimSe
+   Escreval(&quot; Nivel: &quot;, nivel)
+fimalgoritmo</pre></details>
+<p class="extra"><b>Se terminar:</b> Refaça com escolha. O que acontece com quem tem 5000 pontos?</p></article>
+<article class="ex" id="ex-5-7"><h3><span class="num">5.7</span>Calculadora</h3><p class="m">Parece com: Calculadora do celular</p><p>Leia dois números e a operação (+ - * /). Trate a divisão por zero e a operação que não existe.</p>
+<p class="m">Tela esperada</p><pre>+------------------------------+
+|         CALCULADORA          |
++------------------------------+
+ Primeiro numero: 8
+ Operacao (+ - * /): /
+ Segundo numero: 0
+ Nao da pra dividir por zero!</pre>
+<details><summary>Dica 1: a ideia</summary><p>A operação é um valor exato: ótimo caso para escolha.</p></details>
+<details><summary>Dica 2: a estrutura</summary><p>escolha operacao, um caso para cada sinal e um contrario.</p></details>
+<details><summary>Dica 3: um trecho</summary><pre>caso &quot;/&quot;
+   Se b = 0 entao</pre></details>
+<details class="gab"><summary>Gabarito</summary><pre>algoritmo &quot;Calculadora&quot;
+var
+   a, b : real
+   operacao : caractere
+inicio
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreval(&quot;|         CALCULADORA          |&quot;)
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreva(&quot; Primeiro numero: &quot;)
+   Leia(a)
+   Escreva(&quot; Operacao (+ - * /): &quot;)
+   Leia(operacao)
+   Escreva(&quot; Segundo numero: &quot;)
+   Leia(b)
+   escolha operacao
+      caso &quot;+&quot;
+         Escreval(&quot; Resultado: &quot;, a + b)
+      caso &quot;-&quot;
+         Escreval(&quot; Resultado: &quot;, a - b)
+      caso &quot;*&quot;
+         Escreval(&quot; Resultado: &quot;, a * b)
+      caso &quot;/&quot;
+         Se b = 0 entao
+            Escreval(&quot; Nao da pra dividir por zero!&quot;)
+         senao
+            Escreval(&quot; Resultado: &quot;, a / b)
+         FimSe
+      contrario:
+         Escreval(&quot; Operacao invalida.&quot;)
+   fimescolha
+fimalgoritmo</pre></details>
+<p class="extra"><b>Se terminar:</b> Inclua a operação de resto.</p></article>
+<article class="ex" id="ex-5-8"><h3><span class="num">5.8</span>Boletim escolar</h3><p class="m">Parece com: portal do aluno</p>
+<p>Leia o nome, duas notas (de 0 a 10) e a frequência. Calcule a média. Frequência abaixo de 70% reprova por falta. Com frequência suficiente: média 7 ou mais aprova, de 5 até antes de 7 é recuperação e abaixo de 5 reprova.</p>
+<p class="m">Tela esperada</p><pre>+------------------------------+
+|        BOLETIM ESCOLAR       |
++------------------------------+
+ Nome do aluno: Ana
+ Nota 1: 6,5
+ Nota 2: 6,5
+ Frequencia (%): 90
+--------------------------------
+ Aluno: Ana
+ Media:  6,50
+ Situacao: Recuperacao</pre>
+<details><summary>Dica 1: a ideia</summary><p>Nota pode ter vírgula, então é real. Valide as notas antes de fazer a conta.</p></details>
+<details><summary>Dica 2: a estrutura</summary><p>Calcule a média, veja a falta primeiro e depois teste as faixas da maior para a menor.</p></details>
+<details><summary>Dica 3: um trecho</summary><pre>media &lt;- (nota1 + nota2) / 2
+Se media &gt;= 7 entao
+   ...
+senao
+   Se media &gt;= 5 entao</pre></details>
+<details class="gab"><summary>Gabarito</summary><pre>algoritmo &quot;Boletim escolar&quot;
+var
+   nome : caractere
+   nota1, nota2, media : real
+   frequencia : inteiro
+inicio
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreval(&quot;|        BOLETIM ESCOLAR       |&quot;)
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreva(&quot; Nome do aluno: &quot;)
+   Leia(nome)
+   Escreva(&quot; Nota 1: &quot;)
+   Leia(nota1)
+   Escreva(&quot; Nota 2: &quot;)
+   Leia(nota2)
+   Escreva(&quot; Frequencia (%): &quot;)
+   Leia(frequencia)
+
+   Se (nota1 &lt; 0) ou (nota1 &gt; 10) ou (nota2 &lt; 0) ou (nota2 &gt; 10) entao
+      Escreval(&quot; Nota invalida! Use valores de 0 a 10.&quot;)
+   senao
+      media &lt;- (nota1 + nota2) / 2
+      Escreval(&quot;--------------------------------&quot;)
+      Escreval(&quot; Aluno: &quot;, nome)
+      Escreval(&quot; Media: &quot;, media:5:2)
+      Se frequencia &lt; 70 entao
+         Escreval(&quot; Situacao: Reprovado por falta&quot;)
+      senao
+         Se media &gt;= 7 entao
+            Escreval(&quot; Situacao: Aprovado!&quot;)
+         senao
+            Se media &gt;= 5 entao
+               Escreval(&quot; Situacao: Recuperacao&quot;)
+            senao
+               Escreval(&quot; Situacao: Reprovado&quot;)
+            FimSe
+         FimSe
+      FimSe
+   FimSe
+fimalgoritmo</pre></details>
+<p class="extra"><b>Se terminar:</b> para quem ficou em recuperação, leia a nota da prova extra e diga o resultado final.</p></article>
+<h2 id="criativo">★★★ Criativo</h2><p class="m">Menos ajuda. Você decide como resolver.</p>
+<article class="ex" id="ex-5-9"><h3><span class="num">5.9</span>Pedra, papel e tesoura</h3><p class="m">Parece com: Jogo com um amigo</p><p>Dois jogadores escolhem pedra, papel ou tesoura. Diga quem venceu ou se deu empate.</p>
+<p class="m">Tela esperada</p><pre>+------------------------------+
+|     PEDRA PAPEL TESOURA      |
++------------------------------+
+ Jogador 1: pedra
+ Jogador 2: tesoura
+ Jogador 1 venceu!</pre>
+<details><summary>Dica 1: a ideia</summary><p>Resolva o empate primeiro. Depois liste só as vitórias do jogador 1.</p></details>
+<details><summary>Dica 2: a estrutura</summary><p>Juntando e e ou, com parênteses.</p></details>
+<details><summary>Dica 3: um trecho</summary><pre>Se ((j1 = &quot;pedra&quot;) e (j2 = &quot;tesoura&quot;)) ou ...</pre></details>
+<details class="gab"><summary>Gabarito</summary><pre>algoritmo &quot;Pedra, papel e tesoura&quot;
+var
+   j1, j2 : caractere
+inicio
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreval(&quot;|     PEDRA PAPEL TESOURA      |&quot;)
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreva(&quot; Jogador 1: &quot;)
+   Leia(j1)
+   Escreva(&quot; Jogador 2: &quot;)
+   Leia(j2)
+   Se j1 = j2 entao
+      Escreval(&quot; Empate!&quot;)
+   senao
+      Se ((j1 = &quot;pedra&quot;) e (j2 = &quot;tesoura&quot;)) ou ((j1 = &quot;papel&quot;) e (j2 = &quot;pedra&quot;)) ou ((j1 = &quot;tesoura&quot;) e (j2 = &quot;papel&quot;)) entao
+         Escreval(&quot; Jogador 1 venceu!&quot;)
+      senao
+         Escreval(&quot; Jogador 2 venceu!&quot;)
+      FimSe
+   FimSe
+fimalgoritmo</pre></details>
+<p class="extra"><b>Se terminar:</b> O que acontece se alguém digitar &quot;banana&quot;? Corrija.</p></article>
+<article class="ex" id="ex-5-10"><h3><span class="num">5.10</span>Que personagem você é?</h3><p class="m">Parece com: Quiz de personalidade</p><p>Faça três perguntas de s ou n. O total de respostas &quot;s&quot; define o personagem.</p>
+<p class="m">Tela esperada</p><pre>+------------------------------+
+|    QUE PERSONAGEM VOCE E?    |
++------------------------------+
+ Gosta de acordar cedo? (s/n): s
+ Prefere sair a ficar em casa? (s/n): s
+ Topa um desafio novo? (s/n): s
+ Voce e o AVENTUREIRO!</pre>
+<details><summary>Dica 1: a ideia</summary><p>Cada &quot;s&quot; vale um ponto.</p></details>
+<details><summary>Dica 2: a estrutura</summary><p>Três Se sem senao, depois um escolha com os pontos.</p></details>
+<details><summary>Dica 3: um trecho</summary><pre>Se resposta = &quot;s&quot; entao
+   pontos &lt;- pontos + 1</pre></details>
+<details class="gab"><summary>Gabarito</summary><pre>algoritmo &quot;Que personagem voce e&quot;
+var
+   resposta : caractere
+   pontos : inteiro
+inicio
+   Escreval(&quot;+------------------------------+&quot;)
+   Escreval(&quot;|    QUE PERSONAGEM VOCE E?    |&quot;)
+   Escreval(&quot;+------------------------------+&quot;)
+   pontos &lt;- 0
+   Escreva(&quot; Gosta de acordar cedo? (s/n): &quot;)
+   Leia(resposta)
+   Se resposta = &quot;s&quot; entao
+      pontos &lt;- pontos + 1
+   FimSe
+   Escreva(&quot; Prefere sair a ficar em casa? (s/n): &quot;)
+   Leia(resposta)
+   Se resposta = &quot;s&quot; entao
+      pontos &lt;- pontos + 1
+   FimSe
+   Escreva(&quot; Topa um desafio novo? (s/n): &quot;)
+   Leia(resposta)
+   Se resposta = &quot;s&quot; entao
+      pontos &lt;- pontos + 1
+   FimSe
+   escolha pontos
+      caso 3
+         Escreval(&quot; Voce e o AVENTUREIRO!&quot;)
+      caso 1..2
+         Escreval(&quot; Voce e o ESTRATEGISTA!&quot;)
+      contrario:
+         Escreval(&quot; Voce e o DORMINHOCO!&quot;)
+   fimescolha
+fimalgoritmo</pre></details>
+<p class="extra"><b>Se terminar:</b> Troque o tema: série, time, linguagem.</p></article>
+<h2 id="checkpoint">Checkpoint</h2><p>Consigo explicar com minhas palavras, com um exemplo do dia a dia, o que é uma condicional e a diferença entre <code>e</code> e <code>ou</code>.</p>
+
+</main>
+</div>
+<script src="../assets/apostilas.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
