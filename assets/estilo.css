@@ -25,7 +25,7 @@ nav{position:sticky;top:57px;align-self:start;height:calc(100vh - 57px);overflow
 nav a{display:block;text-decoration:none;color:var(--mute);font-size:14px;padding:5px 12px;border-radius:10px}
 nav a:hover{background:var(--soft);color:var(--ink)}
 nav a.grupo{margin-top:12px;font-weight:700;color:var(--ink)}
-nav a.item span{display:inline-block;width:36px;font-family:Consolas,monospace;font-size:12px}
+nav a.item span{display:inline-block;width:28px;font-family:Consolas,monospace;font-size:12px}
 nav a.ativo{background:var(--soft);color:var(--ink);font-weight:600}
 main{max-width:760px;width:100%;padding:28px 0 90px;min-width:0}
 .hero{background:var(--soft);border-radius:24px;padding:36px 32px}
